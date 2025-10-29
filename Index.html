@@ -236,17 +236,38 @@
       }
 
       /* ===== Glide with JS preloaded backgrounds ===== */
-      .glide__bullets {
-        position: static; /* دیگه absolute نیست */
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 10px; /* بیاد زیر اسلایدر */
-      }
-
+      /* --- Center bullets nicely under the slider --- */
       .glide {
         position: relative;
+        padding-bottom: 40px; /* فضای زیر اسلاید */
       }
+
+      .glide__bullets {
+        position: absolute;
+        bottom: 12px; /* فاصله از پایین */
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+      }
+
+      /* شکل گلوله‌ها */
+      .glide__bullet {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.5);
+        transition: background 0.3s ease;
+      }
+
+      .glide__bullet--active {
+        background: var(--accent);
+      }
+
       .glide__track {
         overflow: hidden;
       }
@@ -327,13 +348,7 @@
       .glide__arrow:hover {
         background: rgba(0, 0, 0, 0.65);
       }
-      .glide__bullet {
-        width: 8px;
-        height: 8px;
-        border-radius: 999px;
-        border: 0;
-        background: rgba(255, 255, 255, 0.5);
-      }
+
       .glide__bullet--active {
         background: #fff;
       }
@@ -463,19 +478,7 @@
               Next
             </button>
           </div>
-          <div
-            class="glide__bullets"
-            data-glide-el="controls[nav]"
-            style="
-              position: absolute;
-              bottom: 10px;
-              left: 0;
-              right: 0;
-              display: flex;
-              gap: 8px;
-              justify-content: center;
-            "
-          >
+          <div class="glide__bullets" data-glide-el="controls[nav]">
             <button
               class="glide__bullet"
               data-glide-dir="=0"
